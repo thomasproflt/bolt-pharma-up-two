@@ -24,7 +24,7 @@ export const Footer = () => {
           <div className="col-span-1 md:col-span-2">
             <h1 className="text-black text-2xl">About</h1>
             <p className="text-gray-600 text-sm mb-4 max-w-md">
-              At Medil Pharma PVT. LTD we are driven by the desire to deliver value and real world outcomes to patients, providers and payers. To be more precise, from clinical trials to commercialization. To make the most of limited resources while maximizing success.
+              At Bolt Pharma PVT. LTD we are driven by the desire to deliver value and real world outcomes to patients, providers and payers. To be more precise, from clinical trials to commercialization. To make the most of limited resources while maximizing success.
             </p>
           </div>
 
