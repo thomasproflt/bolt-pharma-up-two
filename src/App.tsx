@@ -4,11 +4,12 @@ import { Header } from "@/sections/Header";
 import { Footer } from "@/sections/Footer";
 import { HomePage } from "@/pages/HomePage";
 import { CatalogPage } from "@/pages/CatalogPage";
-import { AboutPage } from "@/pages/AboutPage";
 import { ContactPage } from "@/pages/ContactPage";
 import { ProductAuthenticationPage } from "@/pages/ProductAuthenticationPage";
 import { CodeGeneratorPage } from "@/pages/CodeGeneratorPage";
-import { DashboardPage } from "./pages/DashboardPage";
+import { DashboardPage } from "@/pages/DashboardPage";
+import { ProtectedRoute } from "@/routes/ProtectedRoute";
+import { AdminAccessPage } from "@/pages/AdminAccessPage";
 
 export const App = () => {
   return (
@@ -21,8 +22,28 @@ export const App = () => {
             <Route path="/catalog" element={<CatalogPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/verify" element={<ProductAuthenticationPage />} />
-            <Route path="/admin/codes" element={<CodeGeneratorPage />} />
-            <Route path="/admin/generated" element={<DashboardPage />} />
+
+            {/* Página de acesso */}
+            <Route path="/admin/access" element={<AdminAccessPage />} />
+
+            {/* Rotas protegidas */}
+            <Route
+              path="/admin/codes"
+              element={
+                <ProtectedRoute>
+                  <CodeGeneratorPage />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path="/admin/generated"
+              element={
+                <ProtectedRoute>
+                  <DashboardPage />
+                </ProtectedRoute>
+              }
+            />
           </Routes>
         </main>
         <Footer />

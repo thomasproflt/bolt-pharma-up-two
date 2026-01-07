@@ -19,6 +19,9 @@ export const ProductAuthenticationPage = () => {
     status: "success" | "error" | "invalid" | "alreadyVerified" | null;
     message: string;
     product?: string;
+    category?: string;
+    verifyCount?: number;
+    maxVerifications?: number;
   }>({
     status: null,
     message: ""
@@ -48,26 +51,29 @@ export const ProductAuthenticationPage = () => {
     if (response.status === "success") {
       setResult({
         status: "success",
-        message: `Authenticity confirmed. Product validated: ${response.product}`,
-        product: response.product
+        message: `Valid code for the category ${response.category}. Use ${response.verifyCount} of ${response.maxVerifications}.`,
+        product: response.product,
+        category: response.category,
+        verifyCount: response.verifyCount,
+        maxVerifications: response.maxVerifications
       });
     }
 
     if (response.status === "alreadyVerified") {
       setResult({
         status: "alreadyVerified",
-        message: `This authentication code was already consumed on ${new Date(
-          response.usedAt
-        ).toLocaleString()}.`,
-        product: response.product
+        message: `This code has already reached its usage limit in the category. ${response.category} (${response.verifyCount}/${response.maxVerifications}).`,
+        product: response.product,
+        category: response.category,
+        verifyCount: response.verifyCount,
+        maxVerifications: response.maxVerifications
       });
     }
 
     if (response.status === "invalid") {
       setResult({
-        status: "error",
-        message:
-          "Authentication failed. This code is not recognized in our system."
+        status: "invalid",
+        message: "Code not found in the system."
       });
     }
   };

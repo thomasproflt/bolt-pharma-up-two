@@ -64,6 +64,12 @@ export const CodeGeneratorPage = () => {
     URL.revokeObjectURL(url);
   };
 
+  const logout = () => {
+    localStorage.removeItem("admin_access");
+    localStorage.removeItem("admin_access_expires");
+    window.location.href = "/";
+  };
+
   const baseUrl = typeof window !== "undefined" ? window.location.origin : "";
 
   return (
@@ -74,6 +80,7 @@ export const CodeGeneratorPage = () => {
           <p className="text-gray-600">
             Generate unique authentication codes for your products. Each code can only be verified once.
           </p>
+
         </header>
 
         <div className="p-8 space-y-6">
@@ -157,6 +164,10 @@ export const CodeGeneratorPage = () => {
             className="w-full bg-purple-600 text-white text-lg font-semibold py-4 hover:bg-purple-700 transition-colors"
           >
             Generate Codes
+          </button>
+
+          <button onClick={logout} className="flex mx-auto items-center justify-center text-white bg-red-500 hover:rounded-md px-4 py-2 transition-all duratio-300">
+            Logout
           </button>
         </div>
 

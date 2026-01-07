@@ -26,11 +26,22 @@ export const DashboardPage = () => {
         loadStats();
     };
 
+    const logout = () => {
+        localStorage.removeItem("admin_access");
+        localStorage.removeItem("admin_access_expires");
+        window.location.href = "/";
+    };
+
     if (!stats) return <p>Loading dashboard...</p>;
 
     return (
         <div className="container mx-auto px-6 py-16 space-y-10">
-            <h1 className="text-4xl font-heading font-bold">Codes Dashboard</h1>
+            <div className="flex flex-col md:flex-row justify-between gap-5">
+                <h1 className="text-4xl font-heading font-bold">Codes Dashboard</h1>
+                <button onClick={logout} className="flex mx-auto w-20 md:mx-0 items-center justify-center text-white bg-red-500 hover:rounded-md px-4 py-2 transition-all duratio-300">
+                    Logout
+                </button>
+            </div>
 
             <div className="grid md:grid-cols-4 gap-6">
                 <StatCard title="Total Codes" value={stats.total} />

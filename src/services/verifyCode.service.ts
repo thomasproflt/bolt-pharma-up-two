@@ -1,7 +1,6 @@
 import { supabase } from "../lib/supabase";
 
 export async function verifyAndConsumeCode(code: string) {
-    // 1️⃣ Buscar o código
     const { data, error } = await supabase
         .from("product_auth_codes")
         .select("*")
@@ -12,26 +11,37 @@ export async function verifyAndConsumeCode(code: string) {
         return { status: "invalid" };
     }
 
-    // 2️⃣ Se já foi usado
-    if (data.is_used) {
+    // Já atingiu o limite
+    if (data.verify_count >= data.max_verifications) {
         return {
             status: "alreadyVerified",
             product: data.product_name,
+            category: data.category,
+            verifyCount: data.verify_count,
+            maxVerifications: data.max_verifications,
             usedAt: data.used_at
         };
     }
 
-    // 3️⃣ Marcar como usado
+    // Incrementa contador
+    const newCount = data.verify_count + 1;
+    const isNowUsed = newCount >= data.max_verifications;
+
     await supabase
         .from("product_auth_codes")
         .update({
-            is_used: true,
-            used_at: new Date().toISOString()
+            verify_count: newCount,
+            is_used: isNowUsed,
+            used_at: isNowUsed ? new Date().toISOString() : null
         })
         .eq("id", data.id);
 
     return {
         status: "success",
-        product: data.product_name
+        product: data.product_name,
+        category: data.category,
+        verifyCount: newCount,
+        maxVerifications: data.max_verifications,
+        remaining: data.max_verifications - newCount
     };
 }
