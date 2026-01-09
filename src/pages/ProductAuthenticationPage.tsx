@@ -51,7 +51,18 @@ export const ProductAuthenticationPage = () => {
     if (response.status === "success") {
       setResult({
         status: "success",
-        message: `Valid code for the category ${response.category}. Use ${response.verifyCount} of ${response.maxVerifications}.`,
+        message: `This authentication code is valid for the product "${response.product}" under the "${response.category}" category. Verification ${response.verifyCount} of ${response.maxVerifications}.`,
+        product: response.product,
+        category: response.category,
+        verifyCount: response.verifyCount,
+        maxVerifications: response.maxVerifications
+      });
+    }
+
+    if (response.status === "success") {
+      setResult({
+        status: "success",
+        message: "Authentication successful.",
         product: response.product,
         category: response.category,
         verifyCount: response.verifyCount,
@@ -62,7 +73,7 @@ export const ProductAuthenticationPage = () => {
     if (response.status === "alreadyVerified") {
       setResult({
         status: "alreadyVerified",
-        message: `This code has already reached its usage limit in the category. ${response.category} (${response.verifyCount}/${response.maxVerifications}).`,
+        message: "This authentication code has reached its maximum number of verifications.",
         product: response.product,
         category: response.category,
         verifyCount: response.verifyCount,
@@ -175,23 +186,59 @@ export const ProductAuthenticationPage = () => {
                       : "border-yellow-600 bg-yellow-50"
                   }`}
               >
-                <div className="flex gap-3">
-                  {result.status === "success" && (
-                    <CheckCircle className="text-green-600" />
-                  )}
-                  {result.status === "error" && (
-                    <XCircle className="text-red-600" />
-                  )}
-                  {result.status === "alreadyVerified" && (
-                    <AlertCircle className="text-orange-600" />
-                  )}
-                  {result.status === "invalid" && (
-                    <AlertCircle className="text-yellow-600" />
-                  )}
+                <div className="flex flex-col gap-3">
+                  <div className="flex gap-3 items-start">
+                    {result.status === "success" && (
+                      <CheckCircle className="text-green-600 mt-0.5" />
+                    )}
+                    {result.status === "alreadyVerified" && (
+                      <AlertCircle className="text-orange-600 mt-0.5" />
+                    )}
+                    {result.status === "invalid" && (
+                      <AlertCircle className="text-yellow-600 mt-0.5" />
+                    )}
 
-                  <p className="text-sm font-medium text-gray-800">
-                    {result.message}
-                  </p>
+                    <p className="text-sm font-medium text-gray-800">
+                      {result.message}
+                    </p>
+                  </div>
+
+                  {(result.product || result.category) && (
+                    <div className="ml-7 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                      {result.product && (
+                        <div>
+                          <p className="text-xs uppercase tracking-wide text-gray-400">
+                            Product
+                          </p>
+                          <p className="font-semibold text-gray-900">
+                            {result.product}
+                          </p>
+                        </div>
+                      )}
+
+                      {result.category && (
+                        <div>
+                          <p className="text-xs uppercase tracking-wide text-gray-400">
+                            Category
+                          </p>
+                          <p className="font-semibold text-gray-900">
+                            {result.category}
+                          </p>
+                        </div>
+                      )}
+
+                      {result.verifyCount !== undefined && (
+                        <div className="sm:col-span-2">
+                          <p className="text-xs uppercase tracking-wide text-gray-400">
+                            Verification Usage
+                          </p>
+                          <p className="font-medium text-gray-800">
+                            {result.verifyCount} of {result.maxVerifications} verifications used
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
               </div>
             )}

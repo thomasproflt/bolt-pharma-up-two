@@ -45,7 +45,6 @@ export const CodeGeneratorPage = () => {
     );
   };
 
-
   const copyAllCodes = () => {
     const codesText = generatedCodes.join("\n");
     navigator.clipboard.writeText(codesText);
